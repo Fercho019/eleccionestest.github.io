@@ -1,11 +1,229 @@
 ---
-title: "story_elecciones"
+title: "Prefecturas 2023"
+format:
+  closeread-html:
+    cr-style:
+      narrative-text-color-overlay: "black"
 ---
 
-This is a Quarto websitem
+El análisis electoral fuera del mapa es una idea original de **@guerravis**. Aquí revisamos brevemente el comportamiento del votante para las prefecturas 2023.
+Puede usar el ratón para explorar los puntos y obtener datos como el margen del candidato ganador.
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+``` {r}
+#| warning: false 
+#| message: false 
+#| echo: false
+library(tidyverse)
+library(ggiraph)
+library(ggbeeswarm)
+library(scales)
+
+
+# ----- Cargar resumen creado en el script preproceso.R ----
+load("~/Documentos/story_elecciones/datos/visual.RData")
+
+mapa_rc <- ggplot(data_grafico_4f, 
+                  aes(x = lon, y = lat, 
+                                       color = Partido_Visualizacion, 
+                                       tooltip = tooltip_text, 
+                                       data_id = paste(parroquia_nombre, junta_sexo))) +
+  geom_point_interactive(aes(size = Votos_Validos_Junta, alpha = Margen_Victoria), position = position_jitter(width = 0.01, height = 0.01, seed = 42)) +
+  scale_size_continuous(range = c(0.8, 6), guide = "none") +
+  scale_alpha_continuous(range = c(0.4, 1), guide = "none") +
+  scale_color_manual(values = colores_fuerzas) +
+  facet_wrap(~ESTADO)+
+  coord_equal() +
+  theme_void() +
+  labs(
+    title = "Fuerzas políticas nacionales - prefecturas 2023",
+    subtitle = "El tamaño representa el peso electoral por parroquia.\n",
+    caption = '**Datos:** CNE | **Idea original:** @guerravis | **By:** @thefercho',
+    color = "Fuerza Política Ganadora en la Junta"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 15),
+    plot.title.position= 'plot',
+    plot.subtitle = element_text(size = 10, color = "gray30"),
+    legend.position = "none",
+    plot.caption = ggtext::element_markdown(color='gray30',hjust = .5),
+    plot.background = element_rect(fill='white'),
+    plot.margin=margin(30,30,30,30,'pt')
+  )
+
+
+mapa_rc1 <- ggplot(data_grafico_4f, 
+                  aes(x = lon, y = lat, 
+                                       color = Partido_Visualizacion, 
+                                       tooltip = tooltip_text, 
+                                       data_id = paste(parroquia_nombre, junta_sexo))) +
+  geom_point_interactive(aes(size = Votos_Validos_Junta, alpha = Margen_Victoria), position = position_jitter(width = 0.01, height = 0.01, seed = 42)) +
+  scale_size_continuous(range = c(0.8, 6), guide = "none") +
+  scale_alpha_continuous(range = c(0.4, 1), guide = "none") +
+  scale_color_manual(values = colores_fuerzas) +
+  facet_wrap(~junta_sexo)+
+  coord_equal() +
+  theme_void() +
+  labs(
+    title = "Fuerzas políticas nacionales - prefecturas 2023",
+    subtitle = "El tamaño representa el peso electoral por parroquia.\n",
+    caption = '**Datos:** CNE | **Idea original:** @guerravis | **By:** @thefercho',
+    color = "Fuerza Política Ganadora en la Junta"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 15),
+    plot.title.position= 'plot',
+    plot.subtitle = element_text(size = 10, color = "gray30"),
+    legend.position = "none",
+    plot.caption = ggtext::element_markdown(color='gray30',hjust = .5),
+    plot.background = element_rect(fill='white'),
+    plot.margin=margin(30,30,30,30,'pt')
+  )
+
+espectro_4f <- ggplot(data_grafico_4f, aes(x = Margen_Victoria, y = Partido_Visualizacion, color = Partido_Visualizacion, tooltip = tooltip_text)) +
+  # Fuerza de dispersión para evitar que las juntas se encimen
+  geom_quasirandom_interactive(aes(size = Votos_Validos_Junta*100), alpha = 0.45,dodge.width = 2.8) +
+  scale_size_continuous(range = c(0.5, 5), guide = "none") +
+  scale_color_manual(values = colores_fuerzas) +
+  scale_x_continuous(labels = percent_format(), limits = c(0, 1)) +
+  facet_wrap(~ESTADO)+
+  theme_minimal() +
+  labs(
+    title = "Competitividad de fuerzas políticas nacionales - seccionales 2023",
+    subtitle = "Hacia la derecha indica triunfos contundentes en la junta; hacia la izquierda votaciones reñidas.\n",
+    x = "Margen de Victoria (% Ganador - % Segundo Lugar)",
+    y = "",
+    caption = '**Datos:** CNE | **Idea original:** @guerravis | **By:** @thefercho',
+    color = "Fuerza Política Ganadora"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.title.position = 'plot',
+    plot.caption = ggtext::element_markdown(color='gray30',hjust = .5),
+    plot.subtitle = element_text(size = 10, color = "gray40"),
+    axis.text.y = element_text(face = "bold", size = 9),
+    panel.grid.minor = element_blank(),
+    legend.position = "none"
+  )
+
+
+espectro_4f1 <- ggplot(data_grafico_4f, aes(x = Margen_Victoria, y = Partido_Visualizacion, color = Partido_Visualizacion, tooltip = tooltip_text)) +
+  # Fuerza de dispersión para evitar que las juntas se encimen
+  geom_quasirandom_interactive(aes(size = Votos_Validos_Junta*100), alpha = 0.45,dodge.width = 2.8) +
+  scale_size_continuous(range = c(0.5, 5), guide = "none") +
+  scale_color_manual(values = colores_fuerzas) +
+  scale_x_continuous(labels = percent_format(), limits = c(0, 1)) +
+  facet_wrap(~junta_sexo)+
+  theme_minimal() +
+  labs(
+    title = "Competitividad de fuerzas políticas nacionales - seccionales 2023",
+    subtitle = "Hacia la derecha indica triunfos contundentes en la junta; hacia la izquierda votaciones reñidas.\n",
+    x = "Margen de Victoria (% Ganador - % Segundo Lugar)",
+    y = "",
+    caption = '**Datos:** CNE | **Idea original:** @guerravis | **By:** @thefercho',
+    color = "Fuerza Política Ganadora"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.title.position = 'plot',
+    plot.caption = ggtext::element_markdown(color='gray30',hjust = .5),
+    plot.subtitle = element_text(size = 10, color = "gray40"),
+    axis.text.y = element_text(face = "bold", size = 9),
+    panel.grid.minor = element_blank(),
+    legend.position = "none"
+  )
+
+espectro_4f11 <- ggplot(data_grafico_4f %>% filter(provincia_nombre%in%c('PICHINCHA','GUAYAS')), aes(x = Margen_Victoria, y = Partido_Visualizacion, color = Partido_Visualizacion, tooltip = tooltip_text)) +
+  # Fuerza de dispersión para evitar que las juntas se encimen
+  geom_quasirandom_interactive(aes(size = Votos_Validos_Junta*100), alpha = 0.45,dodge.width = 2.8
+                               ) +
+  scale_size_continuous(range = c(0.5, 5), guide = "none") +
+  scale_color_manual(values = colores_fuerzas) +
+  scale_x_continuous(labels = percent_format(), limits = c(0, 1)) +
+  facet_wrap(~provincia_nombre)+
+  theme_minimal() +
+  labs(
+    title = "Competitividad de fuerzas políticas nacionales - seccionales 2023",
+    subtitle = "Hacia la derecha indica triunfos contundentes en la junta; hacia la izquierda votaciones reñidas.\n",
+    x = "Margen de Victoria (% Ganador - % Segundo Lugar)",
+    y = "",
+    caption = '**Datos:** CNE | **Idea original:** @guerravis | **By:** @thefercho',
+    color = "Fuerza Política Ganadora"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.title.position = 'plot',
+    plot.caption = ggtext::element_markdown(color='gray30',hjust = .5),
+    plot.subtitle = element_text(size = 10, color = "gray40"),
+    axis.text.y = element_text(face = "bold", size = 9),
+    panel.grid.minor = element_blank(),
+    legend.position = "none"
+  )
+
+
+
+
+```
+
+
+:::{.cr-section layout="sidebar-left"}
+Los análisis se realizan a nivel de cantón o provincia, **porque es díficil manejar más de mil parroquias.** Acá tenemos dos mapas. Uno por zona geográfica. @cr-mapa
+
+:::{#cr-mapa .scale-to-fill}
 
 ```{r}
-1 + 1
+#| echo: false
+girafe(ggobj = mapa_rc, options = list(opts_sizing(rescale = TRUE)))
 ```
+:::
+
+Otro mapa para mujeres y hombres. @cr-mapa1
+
+:::{#cr-mapa1 .scale-to-fill}
+
+```{r}
+#| echo: false
+girafe(ggobj = mapa_rc1, options = list(opts_sizing(rescale = TRUE)))
+```
+:::
+
+
+Pero sería bueno concentrarnos en el rendimiento de las fuerzas políticas nacionales por zona geográfica. @cr-lm
+
+:::{#cr-lm .scale-to-fill}
+
+```{r}
+#| warning: false 
+#| message: false
+#| echo: false
+girafe(ggobj = espectro_4f, options = list(opts_sizing(rescale = TRUE)))
+```
+:::
+
+Y también para entender el desempeño entre mujeres y hombres. @cr-lm1
+
+:::{#cr-lm1 .scale-to-fill}
+
+```{r}
+#| warning: false 
+#| message: false
+#| echo: false
+girafe(ggobj = espectro_4f1, options = list(opts_sizing(rescale = TRUE)))
+```
+:::
+
+Veamos cómo fue el desempeño en las dos provincias más grandes. @cr-lm11
+
+:::{#cr-lm11 .scale-to-fill}
+
+```{r}
+#| warning: false 
+#| message: false
+#| echo: false
+girafe(ggobj = espectro_4f11, options = list(opts_sizing(rescale = TRUE)))
+```
+:::
+
+En general, el uso de burbújas puede proporcionar un análisis más detallado de los resultados.
+
+El sitio se construyó con R + Quarto + Closeread.
+:::
