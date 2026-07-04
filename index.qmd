@@ -1,5 +1,6 @@
 ---
 title: "Prefecturas 2023"
+css: "styles.css"
 format:
   closeread-html:
     cr-style:

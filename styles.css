@@ -9,7 +9,7 @@ a {
 }
 
 .navbar {
-  background-color: #007574;
+  background-color: #e95420;
 }
 
 .navbar-logo {
@@ -17,11 +17,11 @@ a {
 }
 
 .navbar-title, .quarto-navigation-tool, svg.aa-SubmitIcon {
-  color: black !important;
+  color: white !important;
 }
 
 .navbar-nav .nav-link.active {
-    color: #97edd3;
+    color: #dee2e6;
 }
 
 .navbar-nav .nav-link{
