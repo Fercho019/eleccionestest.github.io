@@ -2,7 +2,7 @@
 title: "story_elecciones"
 ---
 
-This is a Quarto website
+This is a Quarto websitem
 
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
 
