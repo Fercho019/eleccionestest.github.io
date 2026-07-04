@@ -173,7 +173,8 @@ Los análisis se realizan a nivel de cantón o provincia, **porque es díficil m
 
 ```{r}
 #| echo: false
-girafe(ggobj = mapa_rc, options = list(opts_sizing(rescale = TRUE)))
+girafe(ggobj = mapa_rc, options = list(opts_toolbar(saveaspng = FALSE),
+  opts_sizing(rescale = TRUE)))
 ```
 :::
 
@@ -183,7 +184,7 @@ Otro mapa para mujeres y hombres. @cr-mapa1
 
 ```{r}
 #| echo: false
-girafe(ggobj = mapa_rc1, options = list(opts_sizing(rescale = TRUE)))
+girafe(ggobj = mapa_rc1, options = list(opts_toolbar(saveaspng = FALSE),opts_sizing(rescale = TRUE)))
 ```
 :::
 
@@ -196,7 +197,7 @@ Pero sería bueno concentrarnos en el rendimiento de las fuerzas políticas naci
 #| warning: false 
 #| message: false
 #| echo: false
-girafe(ggobj = espectro_4f, options = list(opts_sizing(rescale = TRUE)))
+girafe(ggobj = espectro_4f, options = list(opts_toolbar(saveaspng = FALSE),opts_sizing(rescale = TRUE)))
 ```
 :::
 
@@ -208,7 +209,7 @@ Y también para entender el desempeño entre mujeres y hombres. @cr-lm1
 #| warning: false 
 #| message: false
 #| echo: false
-girafe(ggobj = espectro_4f1, options = list(opts_sizing(rescale = TRUE)))
+girafe(ggobj = espectro_4f1, options = list(opts_toolbar(saveaspng = FALSE),opts_sizing(rescale = TRUE)))
 ```
 :::
 
@@ -220,7 +221,7 @@ Veamos cómo fue el desempeño en las dos provincias más grandes. @cr-lm11
 #| warning: false 
 #| message: false
 #| echo: false
-girafe(ggobj = espectro_4f11, options = list(opts_sizing(rescale = TRUE)))
+girafe(ggobj = espectro_4f11, options = list(opts_toolbar(saveaspng = FALSE),opts_sizing(rescale = TRUE)))
 ```
 :::
 
